@@ -2,7 +2,7 @@ name: Automated Preprocessing
 
 on:
   push:
-    branches: [main]
+    branches: [master]
     paths:
       - "diabetes_prediction_dataset_raw.csv"
       - "preprocessing/automate_Viby-Ladyscha-Yalasena-Winarno.py"
