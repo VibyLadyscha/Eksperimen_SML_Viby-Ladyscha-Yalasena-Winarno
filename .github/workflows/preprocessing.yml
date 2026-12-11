@@ -6,7 +6,6 @@ on:
     paths:
       - "diabetes_prediction_dataset_raw.csv"
       - "preprocessing/automate_Viby-Ladyscha-Yalasena-Winarno.py"
-      - "requirements.txt"
       - ".github/workflows/preprocessing.yml"
   workflow_dispatch:
 
@@ -21,14 +20,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python 3.12.7
+      - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12.7"
-          cache: pip
+          python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install pandas scikit-learn
 
       - name: Run preprocessing
         run: python preprocessing/automate_Viby-Ladyscha-Yalasena-Winarno.py
