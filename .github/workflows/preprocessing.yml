@@ -1,0 +1,48 @@
+name: Automated Preprocessing
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "diabetes_prediction_dataset_raw.csv"
+      - "preprocessing/automate_Viby-Ladyscha-Yalasena-Winarno.py"
+      - "requirements.txt"
+      - ".github/workflows/preprocessing.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  preprocess:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12.7
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.7"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run preprocessing
+        run: python preprocessing/automate_Viby-Ladyscha-Yalasena-Winarno.py
+
+      - name: Commit processed dataset
+        run: |
+          git config user.name "VibyLadyscha"
+          git config user.email "vibyladyscha@gmail.com"
+          git add preprocessing/diabetes_prediction_dataset_preprocessing
+          git diff --cached --quiet || git commit -m "chore: update preprocessed dataset [skip ci]"
+          git push
+
+      - name: Upload processed dataset artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: diabetes_prediction_dataset_preprocessing
+          path: preprocessing/diabetes_prediction_dataset_preprocessing
